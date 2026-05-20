@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Validity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary-green: #10b981;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #064e3b 0%, #10b981 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .floating-card {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #10b981;
+        }
+    </style>
+</head>
+<body class="tail-container bg-white text-gray-900">
+    <!-- HEADER -->
+    <header class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto">
+            <nav class="flex items-center justify-between px-6 py-5">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-2">
+                    <div class="w-8 h-8 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">C</div>
+                    <span class="logo-font text-2xl font-semibold tracking-tight">Card Validity</span>
+                </div>
+                
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#" class="nav-link text-gray-700">Home</a>
+                    <a href="#" class="nav-link text-gray-700">About</a>
+                    <a href="#" class="nav-link text-gray-700">Validate Card</a>
+                    <a href="#" class="nav-link text-gray-700">Buy Cards</a>
+                </div>
+                
+                <div class="flex items-center gap-x-3">
+                    <button onclick="alert('Validate functionality would go here')" 
+                            class="px-6 py-2.5 text-sm font-semibold border border-gray-300 hover:border-gray-400 rounded-2xl flex items-center gap-x-2">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Validate</span>
+                    </button>
+                    <button onclick="alert('Sign in modal would open here')"
+                            class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-2xl flex items-center gap-x-2 transition-colors">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Sign In</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-bg text-white py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-x-2 bg-white/20 backdrop-blur-md px-5 py-2 rounded-3xl text-sm font-medium">
+                        <i class="fa-solid fa-bolt text-yellow-300"></i>
+                        <span>Instant Delivery</span>
+                    </div>
+                    
+                    <h1 class="text-6xl md:text-7xl font-semibold leading-none tracking-tighter logo-font">
+                        The Perfect Gift,<br>Every Time
+                    </h1>
+                    
+                    <p class="text-xl text-white/80 max-w-md">
+                        Send perfect digital gift cards in seconds. Choose from 500+ premium brands and make someone's day unforgettable.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="alert('Validate flow started')"
+                                class="px-8 py-4 bg-white text-emerald-700 font-semibold rounded-3xl hover:bg-white/90 transition-all flex items-center gap-x-3 text-lg">
+                            <i class="fa-solid fa-check-circle"></i>
+                            Validate Card
+                        </button>
+                        <button onclick="alert('Buy cards flow started')"
+                                class="px-8 py-4 border border-white/70 hover:bg-white/10 font-semibold rounded-3xl transition-all flex items-center gap-x-3 text-lg">
+                            Buy Card 
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex gap-10 pt-8">
+                        <div>
+                            <div class="text-4xl font-semibold">500+</div>
+                            <div class="text-white/70 text-sm">Top Brands</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-semibold">2M+</div>
+                            <div class="text-white/70 text-sm">Happy Users</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-x-1">
+                                <div class="text-4xl font-semibold">4.9</div>
+                                <div class="text-amber-400 text-2xl">★</div>
+                            </div>
+                            <div class="text-white/70 text-sm">Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Visual -->
+                <div class="relative hidden md:block">
+                    <div class="absolute -right-6 top-12 rotate-12 floating-card" style="animation-delay: 0.2s">
+                        <div class="bg-gradient-to-br from-pink-500 to-purple-600 w-48 h-64 rounded-3xl shadow-2xl p-5 text-white flex flex-col">
+                            <div class="text-xs opacity-75">PREMIUM</div>
+                            <div class="mt-auto">
+                                <div class="text-3xl font-bold">$100</div>
+                                <div class="text-sm">Apple • Steam • PlayStation</div>
+                            </div>
+                            <div class="mt-6 text-xs flex items-center gap-x-2">
+                                <div class="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">✓</div>
+                                <span class="opacity-75">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute right-12 -top-6 -rotate-6 floating-card" style="animation-delay: 0.8s">
+                        <div class="bg-gradient-to-br from-blue-500 to-cyan-500 w-40 h-56 rounded-3xl shadow-2xl p-5 text-white flex flex-col">
+                            <div class="text-xs opacity-75">INSTANT</div>
+                            <div class="mt-auto">
+                                <div class="text-3xl font-bold">$50</div>
+                                <div class="text-sm">Netflix • Spotify</div>
+                            </div>
+                            <div class="mt-6 text-xs flex items-center gap-x-2">
+                                <div class="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">✓</div>
+                                <span class="opacity-75">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute right-40 top-32 rotate-6 floating-card" style="animation-delay: 1.4s">
+                        <div class="bg-gradient-to-br from-purple-500 to-violet-600 w-36 h-48 rounded-3xl shadow-2xl p-5 text-white flex flex-col">
+                            <div class="text-xs opacity-75">BASIC</div>
+                            <div class="mt-auto">
+                                <div class="text-3xl font-bold">$10</div>
+                                <div class="text-sm">Walmart • Target • Xbox</div>
+                            </div>
+                            <div class="mt-6 text-xs flex items-center gap-x-2">
+                                <div class="w-6 h-6 bg-white/30 rounded-full flex items-center justify-center">✓</div>
+                                <span class="opacity-75">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center gap-x-2 bg-emerald-100 text-emerald-700 px-4 py-1.5 rounded-3xl text-sm font-medium">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Trust &amp; Safety
+                </div>
+                <h2 class="text-4xl font-semibold mt-4">Your Security is Our Priority</h2>
+                <p class="text-gray-600 mt-3 max-w-md mx-auto">We employ industry-leading security measures to protect your data and ensure safe transactions, every single time.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Security Cards -->
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Bank-Level Encryption</h3>
+                    <p class="text-gray-600 mt-3">Your data is protected with 256-bit SSL/TLS encryption end-to-end.</p>
+                </div>
+                
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Secure Transactions</h3>
+                    <p class="text-gray-600 mt-3">PCI DSS Level 1 compliant payment processing for every order.</p>
+                </div>
+                
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Privacy First</h3>
+                    <p class="text-gray-600 mt-3">We never store or share your personal information with third parties.</p>
+                </div>
+                
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Verified &amp; Trusted</h3>
+                    <p class="text-gray-600 mt-3">Industry-leading security certifications, audits, and reviews.</p>
+                </div>
+                
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-waveform-lines"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Real-time Monitoring</h3>
+                    <p class="text-gray-600 mt-3">Advanced fraud detection systems guarding every interaction.</p>
+                </div>
+                
+                <div class="card-hover bg-white border border-gray-100 rounded-3xl p-8">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <h3 class="font-semibold text-xl">Zero Data Breach</h3>
+                    <p class="text-gray-600 mt-3">A perfect human is one click away, every hour of every day.</p>
+                </div>
+            </div>
+            
+            <!-- Commitment Banner -->
+            <div class="mt-16 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-3xl p-10 text-white text-center">
+                <h3 class="text-2xl font-semibold mb-3">Our Security Commitment</h3>
+                <p class="max-w-2xl mx-auto">We invest continuously in state-of-the-art security infrastructure to ensure your transactions are completely safe and your data remains private.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALIDATE CTA -->
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-100 rounded-3xl p-16 text-center">
+            <div class="w-20 h-20 mx-auto bg-white shadow-xl rounded-2xl flex items-center justify-center text-4xl mb-8">
+                🛡️
+            </div>
+            <h2 class="text-4xl font-semibold mb-4">Ready to validate a card?</h2>
+            <p class="text-gray-600 max-w-md mx-auto mb-10">Enter your gift card details below for instant verification.</p>
+            <button onclick="alert('Validation form would appear here')"
+                    class="px-12 py-5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-3xl text-lg inline-flex items-center gap-x-3">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Validate Now
+            </button>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-emerald-600 font-medium">Why Card Validity</span>
+                <h2 class="text-4xl font-semibold mt-3">Built for the modern gifter</h2>
+                <p class="text-gray-600 mt-3">A premium platform designed to be fast, beautiful, and effortlessly safe.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">⚡</div>
+                    <h3 class="font-semibold text-2xl">Instant Delivery</h3>
+                    <p class="text-gray-600 mt-3">Cards delivered to inboxes within seconds of purchase confirmation.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">🌍</div>
+                    <h3 class="font-semibold text-2xl">500+ Global Brands</h3>
+                    <p class="text-gray-600 mt-3">From Amazon to Xbox — every major retailer and entertainment service.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">🕒</div>
+                    <h3 class="font-semibold text-2xl">24/7 Support</h3>
+                    <p class="text-gray-600 mt-3">A real human is one click away, every hour of every day.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">💰</div>
+                    <h3 class="font-semibold text-2xl">Flexible Amounts</h3>
+                    <p class="text-gray-600 mt-3">Pick from preset values or set custom amounts for any occasion.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">✅</div>
+                    <h3 class="font-semibold text-2xl">Verified Quality</h3>
+                    <p class="text-gray-600 mt-3">Every card is sourced directly from authorized partners only.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-8 card-hover">
+                    <div class="text-4xl mb-6">🔄</div>
+                    <h3 class="font-semibold text-2xl">Seamless Validation</h3>
+                    <p class="text-gray-600 mt-3">Real-time balance checks, validity, and redemption guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-semibold">Loved by millions worldwide</h2>
+                <p class="text-gray-600 mt-3">See what our happy customers have to say about their experience.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-10 h-10 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center font-semibold">S</div>
+                        <div>
+                            <div class="font-medium">Sophia Brown</div>
+                            <div class="text-amber-400 text-xl">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Love the variety. Sent gift cards to all my friends this year!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center font-semibold">N</div>
+                        <div>
+                            <div class="font-medium">Nicholas Davis</div>
+                            <div class="text-amber-400 text-xl">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The best platform for sending digital gifts. Fast and reliable!"</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-10 h-10 bg-purple-100 text-purple-700 rounded-2xl flex items-center justify-center font-semibold">V</div>
+                        <div>
+                            <div class="font-medium">Victoria Smith</div>
+                            <div class="text-amber-400 text-xl">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Everything is so simple and straightforward."</p>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="bg-white border border-gray-100 rounded-3xl p-7">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="w-10 h-10 bg-orange-100 text-orange-700 rounded-2xl flex items-center justify-center font-semibold">B</div>
+                        <div>
+                            <div class="font-medium">Brandon Miller</div>
+                            <div class="text-amber-400 text-xl">★★★★★</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Great platform with a wide selection of brands. Highly recommended!"</p>
+                </div>
+            </div>
+            
+            <div class="flex justify-center gap-x-16 mt-16 text-center">
+                <div>
+                    <div class="text-4xl font-semibold text-emerald-600">50K+</div>
+                    <div class="text-sm text-gray-500">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-semibold">4.8 ★</div>
+                    <div class="text-sm text-gray-500">Average Rating</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-semibold text-emerald-600">100%</div>
+                    <div class="text-sm text-gray-500">Secure &amp; Verified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFER -->
+    <section class="py-16 bg-gradient-to-r from-emerald-600 to-teal-500 text-white">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <div class="inline-flex items-center gap-x-2 bg-white/20 px-6 py-2 rounded-3xl mb-6">
+                <span class="text-yellow-300">★</span>
+                <span class="font-medium">Special Offer</span>
+            </div>
+            <h2 class="text-4xl font-semibold">Get 10% bonus on your first gift card purchase</h2>
+            <p class="mt-4 text-lg text-white/80">Sign up today and add an instant 10% bonus to your very first gift card order. Limited-time welcome perk.</p>
+            <button onclick="alert('Bonus claim flow started')" 
+                    class="mt-10 px-10 py-4 bg-white text-emerald-700 font-semibold rounded-3xl hover:bg-amber-50 transition-colors">
+                Claim Your Bonus →
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-5">
+                    <div class="sticky top-24">
+                        <span class="text-emerald-600 font-medium">FAQ</span>
+                        <h2 class="text-4xl font-semibold mt-3">Frequently asked questions</h2>
+                        <p class="mt-6 text-gray-600">Quick answers to the things people ask us most. Can't find what you're looking for? <a href="#" class="text-emerald-600 hover:underline">Contact us.</a></p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7 space-y-4">
+                    <details class="group bg-white border border-gray-200 rounded-3xl p-7">
+                        <summary class="flex justify-between items-center cursor-pointer font-medium">
+                            How does Card Validity work?
+                            <span class="text-2xl group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="mt-6 text-gray-600">Choose a card type, enter the required details, and we will verify the card balance and status in real-time. The whole flow is encrypted end-to-end.</p>
+                    </details>
+                    
+                    <details class="group bg-white border border-gray-200 rounded-3xl p-7">
+                        <summary class="flex justify-between items-center cursor-pointer font-medium">
+                            Is my information secure?
+                            <span class="text-2xl group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="mt-6 text-gray-600">Yes. All data is encrypted using bank-level standards and we are fully PCI DSS compliant.</p>
+                    </details>
+                    
+                    <details class="group bg-white border border-gray-200 rounded-3xl p-7">
+                        <summary class="flex justify-between items-center cursor-pointer font-medium">
+                            Which gift cards do you support?
+                            <span class="text-2xl group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="mt-6 text-gray-600">We support 500+ brands including Amazon, Apple, Steam, Netflix, Walmart, Target, and many more.</p>
+                    </details>
+                    
+                    <details class="group bg-white border border-gray-200 rounded-3xl p-7">
+                        <summary class="flex justify-between items-center cursor-pointer font-medium">
+                            How fast is the delivery for purchased cards?
+                            <span class="text-2xl group-open:rotate-45 transition-transform">+</span>
+                        </summary>
+                        <p class="mt-6 text-gray-600">Instant. Cards are delivered within seconds after successful payment.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-x-2 mb-6">
+                        <div class="w-8 h-8 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold">C</div>
+                        <span class="logo-font text-2xl font-semibold">Card Validity</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">The easiest, safest way to verify and purchase digital gift cards.<br>Trusted by millions, protected by bank-grade encryption.</p>
+                    <div class="flex gap-x-4 mt-8">
+                        <i class="fa-brands fa-twitter text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-instagram text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-linkedin text-gray-400 hover:text-white cursor-pointer"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-semibold mb-6">Company</div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div>About</div>
+                        <div>Careers</div>
+                        <div>Press</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-semibold mb-6">Support</div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div>Help Center</div>
+                        <div>Contact Us</div>
+                        <div>FAQs</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-semibold mb-6">Legal</div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div>Privacy Policy</div>
+                        <div>Terms of Service</div>
+                        <div>Cookie Policy</div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-1">
+                    <div class="bg-white/10 p-6 rounded-3xl">
+                        <div class="text-emerald-400 text-sm font-medium mb-2">PCI DSS Level 1</div>
+                        <div class="text-xs text-gray-400">256-bit SSL</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-16 pt-8 text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center gap-y-4">
+                <div>© 2026 Card Validity. All rights reserved.</div>
+                <div class="flex gap-x-6">
+                    <div>Made with ❤️ for gift lovers</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included
+        console.log("%cCard Validity clone loaded successfully! 🎉", "color: #10b981; font-family: monospace");
+    </script>
+</body>
+</html>
